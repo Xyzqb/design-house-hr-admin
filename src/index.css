@@ -1,0 +1,524 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* HR CRM Professional Design System - Enterprise Corporate Theme */
+
+@layer base {
+  :root {
+    /* Core backgrounds */
+    --background: 220 14% 96%;
+    --foreground: 220 20% 10%;
+
+    /* Card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    /* Popovers */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    /* Primary - Deep navy blue */
+    --primary: 220 70% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Neutral gray */
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 220 20% 10%;
+
+    /* Muted surfaces */
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Accent - Light blue */
+    --accent: 210 100% 95%;
+    --accent-foreground: 220 70% 25%;
+
+    /* Destructive */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success */
+    --success: 160 84% 28%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Info */
+    --info: 200 98% 39%;
+    --info-foreground: 0 0% 100%;
+
+    /* Borders & inputs */
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 220 70% 25%;
+
+    /* Minimal radius for corporate look */
+    --radius: 0.25rem;
+
+    /* Sidebar - Deep navy */
+    --sidebar-background: 220 35% 12%;
+    --sidebar-foreground: 220 10% 92%;
+    --sidebar-primary: 210 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 30% 18%;
+    --sidebar-accent-foreground: 220 10% 92%;
+    --sidebar-border: 220 30% 20%;
+    --sidebar-ring: 210 100% 60%;
+    --sidebar-muted: 220 10% 55%;
+    --sidebar-header: 220 40% 8%;
+
+    /* Topbar */
+    --topbar-background: 0 0% 100%;
+    --topbar-foreground: 220 20% 10%;
+    --topbar-border: 220 13% 88%;
+
+    /* Table */
+    --table-header: 220 14% 96%;
+    --table-row-hover: 210 100% 98%;
+    --table-border: 220 13% 90%;
+
+    /* Status colors for hiring steps */
+    --status-pending: 38 92% 50%;
+    --status-in-progress: 200 98% 39%;
+    --status-completed: 160 84% 28%;
+    --status-rejected: 0 72% 51%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 220 10% 95%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 220 10% 95%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 220 10% 95%;
+
+    --primary: 210 100% 55%;
+    --primary-foreground: 220 20% 8%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 220 10% 95%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 220 20% 18%;
+    --accent-foreground: 210 100% 55%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 210 100% 55%;
+
+    --sidebar-background: 220 25% 6%;
+    --sidebar-foreground: 220 10% 92%;
+    --sidebar-primary: 210 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 25% 12%;
+    --sidebar-accent-foreground: 220 10% 92%;
+    --sidebar-border: 220 25% 15%;
+    --sidebar-ring: 210 100% 60%;
+    --sidebar-muted: 220 10% 50%;
+    --sidebar-header: 220 30% 4%;
+
+    --topbar-background: 220 20% 12%;
+    --topbar-foreground: 220 10% 95%;
+    --topbar-border: 220 20% 20%;
+
+    --table-header: 220 20% 15%;
+    --table-row-hover: 220 20% 14%;
+    --table-border: 220 20% 18%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  /* Professional form inputs */
+  input,
+  select,
+  textarea {
+    @apply text-sm;
+  }
+}
+
+@layer components {
+
+  /* Corporate card styles */
+  .card-stat {
+    @apply bg-card border border-border p-5 shadow-sm transition-all duration-200 hover:shadow-md relative overflow-hidden;
+    border-radius: var(--radius);
+  }
+
+  .card-stat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: hsl(var(--primary));
+  }
+
+  .card-stat.variant-success::before {
+    background: hsl(var(--success));
+  }
+
+  .card-stat.variant-warning::before {
+    background: hsl(var(--warning));
+  }
+
+  .card-stat.variant-info::before {
+    background: hsl(var(--info));
+  }
+
+  .card-stat.variant-destructive::before {
+    background: hsl(var(--destructive));
+  }
+
+  /* Page container */
+  .page-container {
+    @apply space-y-6;
+  }
+
+  /* Page header */
+  .page-header {
+    @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-border;
+  }
+
+  .page-title {
+    @apply text-lg sm:text-xl font-semibold text-foreground tracking-tight;
+  }
+
+  .page-subtitle {
+    @apply text-sm text-muted-foreground mt-0.5;
+  }
+
+  /* Section card */
+  .section-card {
+    @apply bg-card border border-border shadow-sm;
+    border-radius: var(--radius);
+  }
+
+  .section-header {
+    @apply px-5 py-4 border-b border-border flex items-center justify-between;
+  }
+
+  .section-title {
+    @apply text-sm font-semibold text-foreground uppercase tracking-wider;
+  }
+
+  .section-body {
+    @apply p-5;
+  }
+
+  /* Form section */
+  .form-section {
+    @apply section-card;
+  }
+
+  .form-section-title {
+    @apply section-title;
+  }
+
+  /* Form grid */
+  .form-grid {
+    @apply grid gap-4;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .form-grid-2 {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+  }
+
+  .form-grid-3 {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+  }
+
+  .form-grid-4 {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 text-xs font-medium tracking-wide;
+    border-radius: var(--radius);
+  }
+
+  .badge-pending {
+    @apply badge bg-warning/15 text-warning border border-warning/20;
+  }
+
+  .badge-in-progress {
+    @apply badge bg-info/15 text-info border border-info/20;
+  }
+
+  .badge-completed {
+    @apply badge bg-success/15 text-success border border-success/20;
+  }
+
+  .badge-rejected {
+    @apply badge bg-destructive/15 text-destructive border border-destructive/20;
+  }
+
+  /* Data table styles */
+  .data-table-container {
+    @apply section-card overflow-hidden;
+  }
+
+  .data-table {
+    @apply w-full text-sm;
+    border-collapse: collapse;
+  }
+
+  .data-table th {
+    @apply bg-[#0d3c68] px-4 py-3 text-left font-bold text-white uppercase text-[11px] tracking-wider border-b border-white/10;
+  }
+
+  .data-table td {
+    @apply px-4 py-1 border-b border-table-border text-foreground/80;
+  }
+
+  .data-table tbody tr {
+    @apply transition-colors;
+  }
+
+  .data-table tbody tr:hover td {
+    @apply bg-table-row-hover;
+  }
+
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  /* Action buttons */
+  .btn {
+    @apply inline-flex items-center justify-center font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1;
+    border-radius: var(--radius);
+  }
+
+  .btn-sm {
+    @apply btn px-3 py-1.5 text-xs gap-1.5;
+  }
+
+  .btn-md {
+    @apply btn px-4 py-2 text-sm gap-2;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground border border-primary hover:bg-primary/90 active:bg-primary/95;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground border border-border hover:bg-secondary/80;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-foreground hover:bg-muted;
+  }
+
+  .btn-destructive {
+    @apply bg-destructive text-destructive-foreground border border-destructive hover:bg-destructive/90;
+  }
+
+  .btn-action {
+    @apply btn-sm;
+  }
+
+  .btn-action-edit {
+    @apply btn-action bg-primary/10 text-primary border border-primary/20 hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .btn-action-delete {
+    @apply btn-action bg-destructive/10 text-destructive border border-destructive/20 hover:bg-destructive hover:text-destructive-foreground;
+  }
+
+  .btn-action-view {
+    @apply btn-action bg-muted text-muted-foreground border border-border hover:bg-secondary hover:text-foreground;
+  }
+
+  /* Print button */
+  .btn-print {
+    @apply btn-md bg-secondary text-secondary-foreground border border-border hover:bg-muted;
+  }
+
+  /* Sidebar styles */
+  .sidebar-section-label {
+    @apply px-4 py-2 text-2xs font-bold uppercase tracking-widest text-sidebar-muted;
+  }
+
+  /* Topbar user dropdown */
+  .user-badge {
+    @apply flex items-center gap-3 px-3 py-2 bg-muted/50 border border-border;
+    border-radius: var(--radius);
+  }
+
+  .user-avatar {
+    @apply w-8 h-8 bg-primary text-primary-foreground flex items-center justify-center font-semibold text-sm;
+    border-radius: var(--radius);
+  }
+
+  /* Toolbar */
+  .toolbar {
+    @apply flex flex-col sm:flex-row sm:items-center gap-3 p-4 bg-muted/30 border border-border mb-0;
+    border-radius: var(--radius);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  /* Search input */
+  .search-input {
+    @apply relative;
+  }
+
+  .search-input input {
+    @apply w-full h-9 pl-10 pr-4 bg-card border border-border text-sm focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent;
+    border-radius: var(--radius);
+  }
+
+  .search-input svg {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground;
+  }
+
+  /* Custom Thin Scrollbar for Sidebar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background: #0d3c68;
+    border-radius: 10px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: #0a2e50;
+  }
+}
+
+/* Print styles - Hide on screen, show on print */
+@media screen {
+  .print-only {
+    display: none !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0 !important;
+  }
+
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  /* Hide screen-only elements */
+  .no-print,
+  .sidebar,
+  .topbar,
+  .footer,
+  button,
+  .btn-print,
+  .btn-action,
+  .data-table-actions,
+  .toolbar {
+    display: none !important;
+  }
+
+  /* Reset background colors for print */
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+  }
+
+  .card,
+  .form-section,
+  .section-card {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Print header styles */
+  .print-header {
+    text-align: center;
+    margin-bottom: 20pt;
+    padding-bottom: 12pt;
+    border-bottom: 2px solid #1a365d;
+  }
+
+  .print-header img {
+    max-width: 120px;
+    margin-bottom: 8pt;
+  }
+
+  .print-header h1 {
+    font-size: 16pt;
+    font-weight: bold;
+    margin: 8pt 0 4pt;
+    color: #1a365d;
+  }
+
+  .print-header p {
+    font-size: 10pt;
+    color: #666;
+  }
+
+  /* Table print styles */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    border: 1px solid #ddd;
+    padding: 6pt 8pt;
+    text-align: left;
+    font-size: 9pt;
+  }
+
+  th {
+    background-color: #f8f9fa !important;
+    font-weight: 600;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Page breaks */
+  .page-break {
+    page-break-before: always;
+  }
+
+  .no-page-break {
+    page-break-inside: avoid;
+  }
+}
